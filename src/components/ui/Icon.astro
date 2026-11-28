@@ -1,0 +1,28 @@
+---
+// Inlines a Lucide SVG from lucide-static at build time (no runtime JS, no icon font).
+interface Props {
+  name: string;
+  class?: string;
+  size?: number;
+}
+const { name, class: className = '', size } = Astro.props;
+
+const icons = import.meta.glob('/node_modules/lucide-static/icons/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+
+const raw = icons[`/node_modules/lucide-static/icons/${name}.svg`];
+if (!raw) throw new Error(`Unknown Lucide icon: ${name}`);
+
+const svg = raw
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .replace(
+    /<svg([^>]*)>/,
+    (_m, attrs: string) =>
+      `<svg${attrs.replace(/\s(width|height|class)="[^"]*"/g, '')} class="lucide ${className}" aria-hidden="true" focusable="false"${size ? ` width="${size}" height="${size}"` : ''}>`,
+  );
+---
+
+<Fragment set:html={svg} />

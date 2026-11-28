@@ -1,0 +1,35 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import Button from '../ui/Button.astro';
+import { languages } from '../../data/languages';
+---
+
+<section id="languages" aria-labelledby="languages-title" class="section-pad bg-bg-2/60">
+  <div class="container-x">
+    <SectionHeading
+      id="languages-title"
+      eyebrow="Languages"
+      title="Entertainment in Your Favourite Language"
+      description="Programming for many of the languages spoken in Australian homes."
+    />
+    <ul class="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+      {languages.map((l) => (
+        <li class="card flex flex-col items-center justify-center px-3 py-5 text-center transition hover:border-accent/50">
+          <span lang={l.lang} class="text-2xl font-semibold text-accent">
+            {l.native}
+          </span>
+          <span class="mt-1 text-sm text-muted">{l.name}</span>
+        </li>
+      ))}
+      <li class="card flex flex-col items-center justify-center px-3 py-5 text-center">
+        <span class="text-2xl font-semibold text-accent">+</span>
+        <span class="mt-1 text-sm text-muted">Other international languages</span>
+      </li>
+    </ul>
+    <div class="mt-10 text-center">
+      <Button href="#contact" variant="secondary">
+        Contact Us for Available Entertainment Options
+      </Button>
+    </div>
+  </div>
+</section>

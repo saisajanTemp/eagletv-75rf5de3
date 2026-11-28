@@ -1,0 +1,42 @@
+---
+import Icon from '../ui/Icon.astro';
+
+const benefits = [
+  {
+    icon: 'languages',
+    title: 'Multilingual Entertainment',
+    text: 'Discover programmes across a variety of languages and cultures.',
+  },
+  {
+    icon: 'calendar-days',
+    title: 'Flexible Plans',
+    text: 'Choose a subscription period that suits your needs.',
+  },
+  {
+    icon: 'wrench',
+    title: 'Easy Setup',
+    text: 'Receive guidance on getting started with compatible devices.',
+  },
+  {
+    icon: 'headset',
+    title: 'Customer Support',
+    text: 'Get assistance with subscriptions and device setup.',
+  },
+];
+---
+
+<section aria-label="Key benefits" class="border-y border-line bg-bg-2/60 py-10">
+  <div class="container-x grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {benefits.map((b) => (
+      <div class="flex gap-4 rounded-2xl p-4">
+        <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
+          <Icon name={b.icon} />
+        </span>
+        <div>
+          <h2 class="text-base font-semibold">{b.title}</h2>
+          <p class="mt-1 text-sm text-muted">{b.text}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

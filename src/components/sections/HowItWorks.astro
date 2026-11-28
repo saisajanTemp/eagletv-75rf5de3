@@ -1,0 +1,62 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import Icon from '../ui/Icon.astro';
+
+const steps = [
+  {
+    icon: 'list-checks',
+    title: 'Choose Your Plan',
+    text: 'Explore available subscription options and select a suitable plan.',
+  },
+  {
+    icon: 'messages-square',
+    title: 'Contact Our Team',
+    text: 'Confirm device compatibility, service availability and subscription details.',
+  },
+  {
+    icon: 'rocket',
+    title: 'Get Started',
+    text: 'Receive setup assistance and activation instructions after completing the subscription process.',
+  },
+];
+---
+
+<section id="how-it-works" aria-labelledby="how-title" class="section-pad">
+  <div class="container-x">
+    <SectionHeading
+      id="how-title"
+      eyebrow="How it works"
+      title="Get Started in Three Simple Steps"
+    />
+    <ol class="relative mt-12 grid gap-8 md:grid-cols-3 md:gap-6">
+      {steps.map((s, i) => (
+        <li class="relative flex gap-5 md:block md:text-center">
+          {i < steps.length - 1 && (
+            <span
+              class="absolute left-6 top-14 -bottom-8 w-px bg-line md:hidden"
+              aria-hidden="true"
+            />
+          )}
+          {i < steps.length - 1 && (
+            <span
+              class="absolute left-[calc(50%+2.25rem)] top-6 hidden h-px w-[calc(100%-4.5rem+1.5rem)] bg-line md:block"
+              aria-hidden="true"
+            />
+          )}
+          <span class="relative z-10 inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-accent text-lg font-extrabold text-bg md:mx-auto">
+            {i + 1}
+          </span>
+          <div class="md:mt-5">
+            <h3 class="flex items-center gap-2 text-xl font-semibold md:justify-center">
+              <Icon name={s.icon} class="!size-5 text-accent" />
+              <span>
+                Step {i + 1} — {s.title}
+              </span>
+            </h3>
+            <p class="mt-2 text-muted">{s.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

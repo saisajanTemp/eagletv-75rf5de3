@@ -1,0 +1,68 @@
+---
+import FormShell from './FormShell.astro';
+import Field from './Field.astro';
+import Icon from '../ui/Icon.astro';
+import { deviceOptions, languageOptions } from '../../data/formOptions';
+import { whatsappLink } from '../../utils/whatsapp';
+
+const id = 'trial-form';
+const wa = whatsappLink('trial');
+---
+
+<FormShell
+  name="free-trial"
+  id={id}
+  submitLabel="Request Free Trial"
+  successEvent="trial_request_success"
+>
+  <Field id={`${id}-name`} name="name" label="Full name" required autocomplete="name" />
+  <div class="grid gap-4 sm:grid-cols-2">
+    <Field
+      id={`${id}-email`}
+      name="email"
+      label="Email address"
+      type="email"
+      autocomplete="email"
+      inputmode="email"
+    />
+    <Field
+      id={`${id}-phone`}
+      name="phone"
+      label="Phone or WhatsApp number"
+      type="tel"
+      autocomplete="tel"
+      inputmode="tel"
+    />
+  </div>
+  <p class="-mt-2 text-sm text-muted">Please provide an email address or a phone number.</p>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <Field
+      id={`${id}-language`}
+      name="language"
+      label="Preferred language"
+      as="select"
+      options={languageOptions}
+    />
+    <Field
+      id={`${id}-device`}
+      name="device"
+      label="Device type"
+      as="select"
+      options={deviceOptions}
+    />
+  </div>
+  <Field id={`${id}-message`} name="message" label="Message" as="textarea" />
+  <Fragment slot="actions">
+    {wa && (
+      <a
+        href={wa}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-whatsapp"
+        data-track="whatsapp_click"
+      >
+        <Icon name="message-circle" /> Continue on WhatsApp
+      </a>
+    )}
+  </Fragment>
+</FormShell>

@@ -1,0 +1,44 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import PricingCard from '../ui/PricingCard.astro';
+import { plans, planTerms } from '../../data/plans';
+---
+
+<section id="plans" aria-labelledby="plans-title" class="section-pad">
+  <div class="container-x">
+    <SectionHeading
+      id="plans-title"
+      eyebrow="Plans"
+      title="Simple and Flexible Subscription Plans"
+      description="Choose the subscription period that works best for you."
+    />
+    <div class="mt-14 grid items-stretch gap-8 lg:grid-cols-3">
+      {plans.map((p) => (
+        <PricingCard plan={p} />
+      ))}
+    </div>
+    <div class="mx-auto mt-10 max-w-3xl rounded-2xl border border-line bg-bg-2 p-5 text-sm text-muted">
+      <h3 class="mb-2 font-semibold text-fg">Before you subscribe</h3>
+      <ul class="list-disc space-y-1.5 pl-5">
+        {planTerms.map((t) => (
+          <li>{t}</li>
+        ))}
+        <li>
+          Plans are for Android devices only. Not sure about your device? Check compatibility first.
+        </li>
+        <li>
+          Choosing a plan sends an enquiry only; it does not purchase or activate a subscription.
+          See our{' '}
+          <a href="/refund-policy/" class="text-accent underline">
+            Refund and Cancellation Policy
+          </a>
+          and{' '}
+          <a href="/terms-and-conditions/" class="text-accent underline">
+            Terms and Conditions
+          </a>
+          .
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

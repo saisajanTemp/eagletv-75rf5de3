@@ -1,0 +1,67 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import Icon from '../ui/Icon.astro';
+
+const reasons = [
+  'Entertainment for multicultural audiences',
+  'Flexible subscription periods',
+  'Regional language options',
+  'Simple subscription process',
+  'Device setup assistance',
+  'Friendly customer service',
+  'Transparent pricing',
+];
+---
+
+<section id="why-us" aria-labelledby="why-title" class="section-pad bg-bg-2/60">
+  <div class="container-x grid items-center gap-12 lg:grid-cols-2">
+    <div
+      class="relative aspect-[4/3] overflow-hidden rounded-3xl border border-line"
+      style="background: radial-gradient(70% 70% at 70% 20%, rgb(245 185 66 / .35), transparent 65%), radial-gradient(60% 60% at 15% 85%, rgb(99 102 241 / .35), transparent 70%), linear-gradient(160deg, #151e2e, #080c16);"
+    >
+      <svg
+        viewBox="0 0 400 300"
+        class="absolute inset-0 size-full"
+        role="img"
+        aria-label="Abstract illustration of a living room screen surrounded by entertainment icons"
+        width="400"
+        height="300"
+      >
+        <rect
+          x="70"
+          y="60"
+          width="260"
+          height="150"
+          rx="14"
+          fill="#0E1626"
+          stroke="#2A3957"
+          stroke-width="3"
+        ></rect>
+        <rect x="82" y="72" width="236" height="126" rx="8" fill="#1B2640"></rect>
+        <circle cx="200" cy="135" r="28" fill="#F5B942"></circle>
+        <path d="M192 120 l26 15 -26 15z" fill="#0B1020"></path>
+        <rect x="170" y="210" width="60" height="14" fill="#18233A"></rect>
+        <rect x="140" y="224" width="120" height="8" rx="4" fill="#18233A"></rect>
+        <rect x="20" y="250" width="360" height="6" rx="3" fill="#253044"></rect>
+      </svg>
+    </div>
+    <div>
+      <SectionHeading
+        id="why-title"
+        eyebrow="Why us"
+        title="Why Choose Eagle TV Australia?"
+        align="left"
+      />
+      <ul class="mt-8 grid gap-3.5">
+        {reasons.map((r) => (
+          <li class="flex items-center gap-3 text-lg">
+            <span class="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-success/15 text-success">
+              <Icon name="check" class="!size-5" />
+            </span>
+            {r}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,38 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import Icon from '../ui/Icon.astro';
+import { siteConfig } from '../../config/site';
+import { testimonials } from '../../data/testimonials';
+
+const show = siteConfig.features.testimonials && testimonials.length > 0;
+---
+
+{show && (
+  <section id="testimonials" aria-labelledby="testimonials-title" class="section-pad bg-bg-2/60">
+    <div class="container-x">
+      <SectionHeading id="testimonials-title" eyebrow="Reviews" title="What Our Customers Say" />
+      <ul class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {testimonials.map((t) => (
+          <li class="card flex flex-col p-6">
+            {t.rating && (
+              <p class="mb-3 text-accent" aria-label={`Rated ${t.rating} out of 5`}>
+                {'★'.repeat(t.rating)}
+                {'☆'.repeat(5 - t.rating)}
+              </p>
+            )}
+            <blockquote class="text-muted">“{t.quote}”</blockquote>
+            <p class="mt-4 font-semibold">
+              {t.name}
+              {t.verified && (
+                <span class="ml-2 inline-flex items-center gap-1 text-xs font-medium text-success">
+                  <Icon name="badge-check" class="!size-4" /> Verified customer
+                </span>
+              )}
+            </p>
+            {t.location && <p class="text-sm text-muted">{t.location}</p>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

@@ -1,0 +1,27 @@
+---
+import { navLinks } from '../../data/nav';
+
+interface Props {
+  home?: boolean;
+}
+const { home = false } = Astro.props;
+const base = home ? '' : '/';
+---
+
+<div id="mobile-menu" hidden class="border-t border-line bg-bg lg:hidden">
+  <nav aria-label="Mobile" class="container-x max-h-[calc(100dvh-4.5rem)] overflow-y-auto py-3">
+    <ul class="grid">
+      {navLinks.map((l) => (
+        <li>
+          <a
+            href={`${base}#${l.id}`}
+            data-nav-link
+            class="block rounded-lg px-3 py-3.5 text-lg font-medium text-fg aria-[current]:text-accent"
+          >
+            {l.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</div>

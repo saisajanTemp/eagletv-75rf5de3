@@ -1,0 +1,88 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import Icon from '../ui/Icon.astro';
+import EnquiryForm from '../forms/EnquiryForm.astro';
+import { siteConfig as c } from '../../config/site';
+import { whatsappLink } from '../../utils/whatsapp';
+
+const wa = whatsappLink('general');
+const items = [
+  c.contact.whatsapp &&
+    wa && {
+      icon: 'message-circle',
+      label: 'WhatsApp',
+      value: `+${c.contact.whatsapp.replace(/\D/g, '')}`,
+      href: wa,
+      external: true,
+    },
+  c.contact.phone && {
+    icon: 'phone',
+    label: 'Phone',
+    value: c.contact.phone,
+    href: `tel:${c.contact.phone.replace(/[^\d+]/g, '')}`,
+  },
+  c.contact.email && {
+    icon: 'mail',
+    label: 'Email',
+    value: c.contact.email,
+    href: `mailto:${c.contact.email}`,
+  },
+  c.contact.supportHours && {
+    icon: 'clock',
+    label: 'Support hours',
+    value: c.contact.supportHours,
+  },
+  c.contact.serviceLocation && {
+    icon: 'map-pin',
+    label: 'Service location',
+    value: c.contact.serviceLocation,
+  },
+].filter(Boolean) as {
+  icon: string;
+  label: string;
+  value: string;
+  href?: string;
+  external?: boolean;
+}[];
+---
+
+<section id="contact" aria-labelledby="contact-title" class="section-pad bg-bg-2/60">
+  <div class="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+    <div>
+      <SectionHeading
+        id="contact-title"
+        eyebrow="Contact"
+        title="Let’s Get You Started"
+        align="left"
+        description="Send us an enquiry and our team will get back to you."
+      />
+      <ul class="mt-8 space-y-5">
+        {items.map((i) => (
+          <li class="flex items-start gap-4">
+            <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
+              <Icon name={i.icon} />
+            </span>
+            <div>
+              <p class="text-sm text-muted">{i.label}</p>
+              {i.href ? (
+                <a
+                  href={i.href}
+                  class="font-medium hover:text-accent"
+                  {...(i.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  {i.value}
+                </a>
+              ) : (
+                <p class="font-medium">{i.value}</p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="card p-6 sm:p-8">
+      <h3 class="mb-5 text-xl font-semibold">Send an enquiry</h3>
+      <EnquiryForm />
+    </div>
+  </div>
+</section>

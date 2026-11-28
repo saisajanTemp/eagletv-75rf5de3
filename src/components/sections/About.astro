@@ -1,0 +1,53 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import { siteConfig as c } from '../../config/site';
+
+const facts: [string, string][] = (
+  [
+    ['Registered business name', c.business.registeredName],
+    ['ABN', c.business.abn],
+    ['Email', c.contact.email],
+    ['Telephone', c.contact.phone],
+    ['Business address', c.business.address],
+    ['Support hours', c.contact.supportHours],
+    ['Service coverage', c.business.serviceCoverage],
+  ] as [string, string][]
+).filter(([, v]) => v);
+---
+
+<section id="about" aria-labelledby="about-title" class="section-pad">
+  <div class="container-x grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
+    <div>
+      <SectionHeading
+        id="about-title"
+        eyebrow="About us"
+        title="Bringing Entertainment Closer to Home"
+        align="left"
+      />
+      <div class="mt-6 space-y-4 text-lg text-muted">
+        <p>
+          Eagle TV Australia aims to bring multicultural entertainment closer to households across
+          Australia. We focus on helping customers discover entertainment options that suit their
+          language preferences, viewing interests and compatible devices.
+        </p>
+        <p>
+          Our goal is to provide a straightforward subscription experience, flexible plans and
+          helpful customer support.
+        </p>
+      </div>
+    </div>
+    {facts.length > 0 && (
+      <aside aria-label="Business information" class="card self-start p-6">
+        <h3 class="text-lg font-semibold">Business information</h3>
+        <dl class="mt-4 space-y-3 text-sm">
+          {facts.map(([k, v]) => (
+            <div>
+              <dt class="text-muted">{k}</dt>
+              <dd class="font-medium">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </aside>
+    )}
+  </div>
+</section>

@@ -1,0 +1,52 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  variant?: 'primary' | 'secondary' | 'whatsapp';
+  href?: string;
+  icon?: string;
+  class?: string;
+  /** Open an enquiry modal: trial | subscription | device */
+  modal?: 'trial' | 'subscription' | 'device';
+  plan?: string;
+  waHref?: string;
+  track?: string;
+  type?: 'button' | 'submit';
+  external?: boolean;
+  [key: string]: unknown;
+}
+const {
+  variant = 'primary',
+  href,
+  icon,
+  class: className = '',
+  modal,
+  plan,
+  waHref,
+  track,
+  type = 'button',
+  external = false,
+  ...rest
+} = Astro.props;
+
+const cls = `btn btn-${variant} ${className}`;
+const data = {
+  'data-open-modal': modal,
+  'data-plan': plan,
+  'data-wa-href': waHref || undefined,
+  'data-track': track,
+};
+const ext = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+
+{href ? (
+  <a href={href} class={cls} {...data} {...ext} {...rest}>
+    {icon && <Icon name={icon} />}
+    <slot />
+  </a>
+) : (
+  <button type={type} class={cls} {...data} {...rest}>
+    {icon && <Icon name={icon} />}
+    <slot />
+  </button>
+)}

@@ -1,0 +1,44 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import Icon from '../ui/Icon.astro';
+import { categories } from '../../data/entertainment';
+---
+
+<section id="entertainment" aria-labelledby="entertainment-title" class="section-pad">
+  <div class="container-x">
+    <SectionHeading
+      id="entertainment-title"
+      eyebrow="Entertainment"
+      title="Entertainment for Every Interest"
+      description="Discover a range of entertainment options for the whole family."
+    />
+    <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {categories.map((c) => (
+        <li class="group card overflow-hidden transition duration-300 hover:-translate-y-1 hover:border-accent/50">
+          <div
+            class="relative flex h-36 items-end overflow-hidden p-4"
+            style={`background:
+                radial-gradient(80% 90% at 85% 10%, hsl(${c.hue} 85% 60% / .55), transparent 70%),
+                linear-gradient(135deg, hsl(${c.hue} 55% 22%), hsl(${(c.hue + 40) % 360} 50% 10%));`}
+            aria-hidden="true"
+          >
+            <span class="absolute -right-4 -top-4 opacity-20">
+              <Icon name={c.icon} class="!size-28" />
+            </span>
+            <span class="inline-flex size-11 items-center justify-center rounded-xl bg-bg/60 text-accent backdrop-blur-sm">
+              <Icon name={c.icon} />
+            </span>
+          </div>
+          <div class="p-5">
+            <h3 class="text-lg font-semibold">{c.title}</h3>
+            <p class="mt-1.5 text-sm text-muted">{c.description}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-8 text-center text-sm text-muted">
+      Availability of specific channels and programmes varies. Please contact us to confirm what is
+      available before you subscribe.
+    </p>
+  </div>
+</section>

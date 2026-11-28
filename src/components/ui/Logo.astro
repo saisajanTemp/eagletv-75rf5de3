@@ -1,0 +1,28 @@
+---
+// Original placeholder wordmark. Replace with the owner's supplied logo file when available.
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<span class={`inline-flex items-center gap-2.5 ${className}`}>
+  <svg
+    width="36"
+    height="36"
+    viewBox="0 0 48 48"
+    role="img"
+    aria-label="Eagle TV Australia logo mark"
+  >
+    <rect width="48" height="48" rx="12" fill="#101725"></rect>
+    <path d="M6 30 L22 12 L24 20 L16 30 Z" fill="#F5B942"></path>
+    <path d="M42 30 L26 12 L24 20 L32 30 Z" fill="#F5B942"></path>
+    <path d="M14 34 L24 22 L34 34 L24 40 Z" fill="#E5A72F" opacity="0.9"></path>
+  </svg>
+  <span class="leading-none">
+    <span class="block text-lg font-extrabold tracking-tight text-fg">Eagle TV</span>
+    <span class="block text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-accent">
+      Australia
+    </span>
+  </span>
+</span>

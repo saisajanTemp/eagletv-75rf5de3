@@ -1,0 +1,60 @@
+---
+import Icon from './Icon.astro';
+import TrialForm from '../forms/TrialForm.astro';
+import SubscriptionForm from '../forms/SubscriptionForm.astro';
+import DeviceForm from '../forms/DeviceForm.astro';
+import { siteConfig } from '../../config/site';
+---
+
+<dialog
+  id="enquiry-modal"
+  class="m-auto max-h-[92dvh] w-[calc(100%-1.5rem)] max-w-xl overflow-y-auto rounded-2xl border border-line bg-card p-0 text-fg shadow-2xl"
+  aria-labelledby="modal-title-trial"
+>
+  <div class="p-5 sm:p-7">
+    <div class="mb-4 flex items-start justify-between gap-4">
+      <p class="eyebrow">Eagle TV Australia</p>
+      <button
+        type="button"
+        data-modal-close
+        class="-m-2 inline-flex size-11 items-center justify-center rounded-lg text-muted hover:text-fg"
+        aria-label="Close dialog"
+      >
+        <Icon name="x" />
+      </button>
+    </div>
+
+    <section data-modal-panel="trial" hidden>
+      <h2 id="modal-title-trial" class="text-2xl font-bold">
+        Request a Free Trial
+      </h2>
+      <p class="mb-5 mt-2 text-muted">
+        {siteConfig.trial.terms ||
+          'Tell us a little about you and our team will get in touch with trial options and device requirements.'}
+      </p>
+      <TrialForm />
+    </section>
+
+    <section data-modal-panel="subscription" hidden>
+      <h2 id="modal-title-subscription" class="text-2xl font-bold">
+        Subscription Enquiry
+      </h2>
+      <p class="mb-5 mt-2 text-muted">
+        Your selected plan is filled in below. Send an enquiry and we will confirm the details with
+        you.
+      </p>
+      <SubscriptionForm />
+    </section>
+
+    <section data-modal-panel="device" hidden>
+      <h2 id="modal-title-device" class="text-2xl font-bold">
+        Check Device Compatibility
+      </h2>
+      <p class="mb-5 mt-2 text-muted">
+        Tell us about your device and we will confirm whether it is compatible before you choose a
+        plan.
+      </p>
+      <DeviceForm />
+    </section>
+  </div>
+</dialog>

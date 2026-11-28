@@ -1,0 +1,101 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { siteConfig as c } from '../config/site';
+import { plans, planRestriction } from '../data/plans';
+import { durationLabel, formatAud } from '../utils/formatting';
+---
+
+<LegalLayout
+  title="Terms and Conditions"
+  description="Terms for using the Eagle TV Australia website and entertainment subscriptions."
+  path="/terms-and-conditions/"
+>
+  <p>
+    These terms apply to your use of this website and to subscriptions offered by {c.name}. By
+    subscribing you agree to them. Nothing in these terms excludes or limits any right you have
+    under the Australian Consumer Law that cannot lawfully be excluded.
+  </p>
+
+  <h2>Service description</h2>
+  <p>
+    {c.name} offers entertainment subscriptions providing access to live TV and on-demand
+    entertainment on compatible devices. Content, channels and programmes available may change over
+    time. We do not guarantee that any specific channel, programme or event will be available.
+  </p>
+
+  <h2>Subscription eligibility</h2>
+  <p>
+    You must be at least 18 years old, or have a parent or guardian agree on your behalf, and be
+    located in Australia.
+  </p>
+
+  <h2>Plans, duration and price</h2>
+  <ul>
+    {plans.map((p) => (
+      <li>
+        {p.name}: {formatAud(p.price)} (AUD) for {durationLabel(p)}.
+      </li>
+    ))}
+  </ul>
+  <p>
+    Each plan is a one-off payment for a fixed period. Plans do not renew automatically; we will
+    contact you about renewal only if you ask us to.
+  </p>
+
+  <h2>Payment</h2>
+  <p>
+    We currently accept {c.pricing.paymentMethods.join(' and ')}. Payment instructions are provided
+    by our team after you confirm your enquiry. Submitting an enquiry through this website is not a
+    purchase and does not activate a service.
+  </p>
+
+  <h2>Device compatibility</h2>
+  <p>
+    {planRestriction}. Please confirm your device with us before paying. We do not guarantee
+    compatibility with devices that we have not confirmed.
+  </p>
+
+  <h2>Service availability and quality</h2>
+  <p>
+    The service depends on your internet connection, your device and third-party networks. We take
+    reasonable care to provide the service but cannot guarantee uninterrupted or error-free viewing,
+    or any particular picture quality.
+  </p>
+
+  <h2>Connections</h2>
+  <p>
+    The number of devices or connections permitted depends on your subscription and will be
+    confirmed by our team. [Business owner: confirm limits.]
+  </p>
+
+  <h2>Acceptable use</h2>
+  <p>
+    You must use the service for personal, non-commercial viewing only. You must not resell, share,
+    record for redistribution or otherwise infringe copyright or the rights of others, or interfere
+    with the service.
+  </p>
+
+  <h2>Support</h2>
+  <p>
+    We provide support for subscriptions and device setup during our support hours. [Business owner:
+    confirm hours.]
+  </p>
+
+  <h2>Cancellation and refunds</h2>
+  <p>
+    See our <a href="/refund-policy/">Refund and Cancellation Policy</a>.
+  </p>
+
+  <h2>Limitation of liability</h2>
+  <p>
+    To the extent permitted by law, our liability is limited to resupplying the service or paying
+    the cost of having it resupplied, where the Australian Consumer Law permits that limitation. We
+    are not liable for loss caused by events outside our reasonable control.
+  </p>
+
+  <h2>Governing law</h2>
+  <p>
+    These terms are governed by the laws of Australia. [Business owner/legal: confirm State or
+    Territory.]
+  </p>
+</LegalLayout>

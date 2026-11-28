@@ -1,0 +1,141 @@
+---
+import Logo from '../ui/Logo.astro';
+import { siteConfig as c } from '../../config/site';
+import { whatsappLink } from '../../utils/whatsapp';
+
+interface Props {
+  home?: boolean;
+}
+const { home = false } = Astro.props;
+const base = home ? '' : '/';
+const year = new Date().getFullYear();
+const wa = whatsappLink('general');
+const social = [
+  { name: 'Facebook', href: c.social.facebook },
+  { name: 'Instagram', href: c.social.instagram },
+  { name: 'YouTube', href: c.social.youtube },
+].filter((s) => s.href);
+
+const quick = [
+  ['Home', 'home'],
+  ['Entertainment', 'entertainment'],
+  ['Plans', 'plans'],
+  ['Devices', 'devices'],
+  ['About Us', 'about'],
+  ['FAQ', 'faq'],
+];
+---
+
+<footer class="border-t border-line bg-bg-2">
+  <div class="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <Logo />
+      <p class="mt-4 max-w-xs text-sm text-muted">
+        Multilingual entertainment subscriptions for households across Australia, with friendly
+        customer support.
+      </p>
+      {c.business.registeredName && (
+        <p class="mt-3 text-sm text-muted">
+          {c.business.registeredName}
+          {c.business.abn && ` · ABN ${c.business.abn}`}
+        </p>
+      )}
+      {social.length > 0 && (
+        <ul class="mt-4 flex gap-3">
+          {social.map((s) => (
+            <li>
+              <a
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${s.name} (opens in a new tab)`}
+                class="inline-flex min-h-10 items-center rounded-lg border border-line px-3 text-sm text-muted hover:text-fg"
+              >
+                {s.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+
+    <nav aria-labelledby="footer-quick">
+      <h2 id="footer-quick" class="text-sm font-semibold uppercase tracking-wider">
+        Quick links
+      </h2>
+      <ul class="mt-4 space-y-2.5 text-sm text-muted">
+        {quick.map(([label, id]) => (
+          <li>
+            <a href={`${base}#${id}`} class="hover:text-fg">
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <nav aria-labelledby="footer-support">
+      <h2 id="footer-support" class="text-sm font-semibold uppercase tracking-wider">
+        Customer support
+      </h2>
+      <ul class="mt-4 space-y-2.5 text-sm text-muted">
+        {c.features.freeTrial && (
+          <li>
+            <a href={`${base}#contact`} data-open-modal="trial" class="hover:text-fg">
+              Free Trial
+            </a>
+          </li>
+        )}
+        <li>
+          <a href={`${base}#contact`} class="hover:text-fg">
+            Contact Us
+          </a>
+        </li>
+        {wa && (
+          <li>
+            <a href={wa} target="_blank" rel="noopener noreferrer" class="hover:text-fg">
+              WhatsApp
+            </a>
+          </li>
+        )}
+        <li>
+          <a href={`${base}#plans`} class="hover:text-fg">
+            Subscription Enquiry
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <nav aria-labelledby="footer-legal">
+      <h2 id="footer-legal" class="text-sm font-semibold uppercase tracking-wider">
+        Legal
+      </h2>
+      <ul class="mt-4 space-y-2.5 text-sm text-muted">
+        <li>
+          <a href="/privacy-policy/" class="hover:text-fg">
+            Privacy Policy
+          </a>
+        </li>
+        <li>
+          <a href="/terms-and-conditions/" class="hover:text-fg">
+            Terms and Conditions
+          </a>
+        </li>
+        <li>
+          <a href="/refund-policy/" class="hover:text-fg">
+            Refund and Cancellation Policy
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  <div class="border-t border-line">
+    <div class="container-x py-6 text-sm text-muted">
+      <p>Copyright © {year} Eagle TV Australia. All rights reserved.</p>
+      <p class="mt-1">
+        Eagle TV Australia is an independent business and is not affiliated with any broadcaster,
+        channel or streaming brand.
+      </p>
+    </div>
+  </div>
+</footer>

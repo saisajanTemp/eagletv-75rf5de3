@@ -1,0 +1,65 @@
+---
+import FormShell from './FormShell.astro';
+import Field from './Field.astro';
+import Icon from '../ui/Icon.astro';
+import { deviceOptions } from '../../data/formOptions';
+import { whatsappLink } from '../../utils/whatsapp';
+
+const id = 'device-form';
+const wa = whatsappLink('device');
+---
+
+<FormShell
+  name="device-compatibility"
+  id={id}
+  submitLabel="Send Enquiry"
+  successEvent="device_enquiry_success"
+>
+  <Field id={`${id}-name`} name="name" label="Full name" required autocomplete="name" />
+  <div class="grid gap-4 sm:grid-cols-2">
+    <Field
+      id={`${id}-email`}
+      name="email"
+      label="Email address"
+      type="email"
+      autocomplete="email"
+      inputmode="email"
+    />
+    <Field
+      id={`${id}-phone`}
+      name="phone"
+      label="Phone or WhatsApp number"
+      type="tel"
+      autocomplete="tel"
+      inputmode="tel"
+    />
+  </div>
+  <p class="-mt-2 text-sm text-muted">Please provide an email address or a phone number.</p>
+  <Field
+    id={`${id}-device`}
+    name="device"
+    label="Device type"
+    as="select"
+    options={deviceOptions}
+  />
+  <Field
+    id={`${id}-message`}
+    name="message"
+    label="Device make and model"
+    as="textarea"
+    placeholder="For example: brand and model of your TV, box or phone"
+  />
+  <Fragment slot="actions">
+    {wa && (
+      <a
+        href={wa}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-whatsapp"
+        data-track="whatsapp_click"
+      >
+        <Icon name="message-circle" /> Continue on WhatsApp
+      </a>
+    )}
+  </Fragment>
+</FormShell>

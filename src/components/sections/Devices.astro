@@ -1,0 +1,46 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import { devices } from '../../data/devices';
+import { whatsappLink } from '../../utils/whatsapp';
+
+const wa = whatsappLink('device');
+---
+
+<section id="devices" aria-labelledby="devices-title" class="section-pad bg-bg-2/60">
+  <div class="container-x">
+    <SectionHeading
+      id="devices-title"
+      eyebrow="Devices"
+      title="Entertainment on Compatible Devices"
+      description="Our subscriptions are designed for Android devices."
+    />
+    <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+      {devices.map((d) => (
+        <li class="card p-5 text-center transition hover:border-accent/50">
+          <span class="mx-auto inline-flex size-14 items-center justify-center rounded-2xl bg-accent/10 text-accent">
+            <Icon name={d.icon} class="!size-7" />
+          </span>
+          <h3 class="mt-4 font-semibold">{d.name}</h3>
+          <p class="mt-1.5 text-sm text-muted">{d.description}</p>
+        </li>
+      ))}
+    </ul>
+    <div class="card mx-auto mt-10 flex max-w-3xl flex-col items-center gap-4 p-6 text-center">
+      <p class="text-lg">
+        Not sure if your device is compatible? Contact our team before choosing a subscription.
+      </p>
+      <Button
+        href={wa || '#contact'}
+        modal={wa ? undefined : 'device'}
+        external={!!wa}
+        icon="message-circle"
+        variant="whatsapp"
+        track="device_compatibility_click"
+      >
+        Check Device Compatibility
+      </Button>
+    </div>
+  </div>
+</section>

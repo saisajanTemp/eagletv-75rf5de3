@@ -1,0 +1,94 @@
+---
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { gstNote, planInclusions, planRestriction, type Plan } from '../../data/plans';
+import {
+  durationLabel,
+  effectiveMonthly,
+  formatAud,
+  formatMonths,
+  totalMonths,
+} from '../../utils/formatting';
+import { whatsappLink } from '../../utils/whatsapp';
+
+interface Props {
+  plan: Plan;
+}
+const { plan } = Astro.props;
+const total = totalMonths(plan);
+const headingId = `plan-${plan.id}`;
+---
+
+<article
+  aria-labelledby={headingId}
+  class={`card relative flex flex-col p-6 sm:p-7 ${plan.featured ? 'border-accent shadow-[var(--shadow-glow)] lg:-translate-y-2' : ''}`}
+>
+  {plan.badge && (
+    <p class="absolute -top-3.5 left-6 inline-flex items-center gap-1.5 rounded-full bg-accent px-3.5 py-1 text-sm font-bold text-bg">
+      <Icon name="star" class="!size-4" /> {plan.badge}
+    </p>
+  )}
+  <h3 id={headingId} class="text-xl font-bold">
+    {plan.name}
+  </h3>
+  <p class="mt-1 text-sm text-muted">{plan.suitability}</p>
+
+  <p class="mt-6 flex items-baseline gap-2">
+    <span class="text-5xl font-extrabold tracking-tight">{formatAud(plan.price)}</span>
+    <span class="text-sm text-muted">AUD total payable</span>
+  </p>
+  <dl class="mt-4 space-y-1.5 text-sm">
+    <div class="flex justify-between gap-4">
+      <dt class="text-muted">Subscription</dt>
+      <dd class="text-right font-medium">{formatMonths(plan.paidMonths)}</dd>
+    </div>
+    {plan.bonusMonths > 0 && (
+      <div class="flex justify-between gap-4">
+        <dt class="text-muted">Promotional period</dt>
+        <dd class="text-right font-medium">+ {formatMonths(plan.bonusMonths)}</dd>
+      </div>
+    )}
+    <div class="flex justify-between gap-4">
+      <dt class="text-muted">Total access</dt>
+      <dd class="text-right font-semibold text-accent">{formatMonths(total)}</dd>
+    </div>
+    {plan.bonusMonths > 0 && (
+      <div class="flex justify-between gap-4">
+        <dt class="text-muted">Effective monthly cost</dt>
+        <dd class="text-right font-medium">≈ {effectiveMonthly(plan)}</dd>
+      </div>
+    )}
+  </dl>
+
+  <p class="mt-5 inline-flex items-center gap-2 self-start rounded-lg border border-line bg-bg-2 px-3 py-1.5 text-sm">
+    <Icon name="smartphone" class="!size-4 text-accent" /> {planRestriction}
+  </p>
+
+  <ul class="mt-5 space-y-2.5 text-sm">
+    {planInclusions.map((i) => (
+      <li class="flex gap-2.5">
+        <Icon name="check" class="!size-5 text-success" />
+        <span>{i}</span>
+      </li>
+    ))}
+  </ul>
+
+  <p class="mt-5 text-xs text-muted">{gstNote()} One-off payment; does not renew automatically.</p>
+
+  <div class="mt-auto pt-6">
+    <Button
+      href="#contact"
+      modal="subscription"
+      plan={plan.id}
+      waHref={whatsappLink(plan)}
+      track="plan_select"
+      variant={plan.featured ? 'primary' : 'secondary'}
+      class="w-full"
+      data-plan-name={`${plan.name} plan`}
+      data-plan-price={formatAud(plan.price)}
+      data-plan-duration={durationLabel(plan)}
+    >
+      {plan.cta}
+    </Button>
+  </div>
+</article>

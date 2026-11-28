@@ -1,0 +1,62 @@
+---
+import FormShell from './FormShell.astro';
+import Field from './Field.astro';
+import { deviceOptions, enquiryTypes, languageOptions } from '../../data/formOptions';
+
+interface Props {
+  id?: string;
+}
+const { id = 'contact-form' } = Astro.props;
+---
+
+<FormShell
+  name="customer-enquiry"
+  id={id}
+  submitLabel="Send Enquiry"
+  successEvent="contact_form_success"
+>
+  <Field id={`${id}-name`} name="name" label="Full name" required autocomplete="name" />
+  <div class="grid gap-4 sm:grid-cols-2">
+    <Field
+      id={`${id}-email`}
+      name="email"
+      label="Email address"
+      type="email"
+      autocomplete="email"
+      inputmode="email"
+    />
+    <Field
+      id={`${id}-phone`}
+      name="phone"
+      label="Phone or WhatsApp number"
+      type="tel"
+      autocomplete="tel"
+      inputmode="tel"
+    />
+  </div>
+  <p class="-mt-2 text-sm text-muted">Please provide at least one way for us to contact you.</p>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <Field
+      id={`${id}-language`}
+      name="language"
+      label="Preferred entertainment language"
+      as="select"
+      options={languageOptions}
+    />
+    <Field
+      id={`${id}-device`}
+      name="device"
+      label="Device type"
+      as="select"
+      options={deviceOptions}
+    />
+  </div>
+  <Field
+    id={`${id}-type`}
+    name="enquiry-type"
+    label="Enquiry type"
+    as="select"
+    options={enquiryTypes}
+  />
+  <Field id={`${id}-message`} name="message" label="Message" as="textarea" />
+</FormShell>

@@ -1,0 +1,88 @@
+---
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  /** Netlify form name; must be unique per form. */
+  name: string;
+  /** Unique DOM id prefix. */
+  id: string;
+  submitLabel: string;
+  /** Analytics event name fired only after a successful submission. */
+  successEvent: string;
+  consentLabel?: string;
+}
+const {
+  name,
+  id,
+  submitLabel,
+  successEvent,
+  consentLabel = 'I agree to Eagle TV Australia contacting me about this enquiry and handling my details as described in the Privacy Policy.',
+} = Astro.props;
+---
+
+<form
+  id={id}
+  name={name}
+  method="POST"
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+  data-enquiry-form
+  data-success-event={successEvent}
+  novalidate
+  class="space-y-4"
+>
+  <input type="hidden" name="form-name" value={name} />
+  <p hidden>
+    <label>
+      Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off" />
+    </label>
+  </p>
+
+  <div
+    data-form-error-summary
+    class="rounded-xl border border-danger/60 bg-danger/10 p-3 text-sm text-fg"
+    role="alert"
+    hidden
+  ></div>
+
+  <slot />
+
+  <div>
+    <label class="flex items-start gap-3 text-sm text-muted">
+      <input
+        type="checkbox"
+        id={`${id}-consent`}
+        name="consent"
+        value="yes"
+        required
+        class="mt-1 size-5 shrink-0 accent-[#F5B942]"
+        aria-describedby={`${id}-consent-error`}
+      />
+      <span>
+        {consentLabel}{' '}
+        <a href="/privacy-policy/" class="text-accent underline">
+          Privacy Policy
+        </a>
+        <span class="text-accent" aria-hidden="true">
+          {' '}
+          *
+        </span>
+      </span>
+    </label>
+    <p id={`${id}-consent-error`} class="mt-1 text-sm text-danger" hidden></p>
+  </div>
+
+  <p class="text-sm text-muted">
+    Please do not include passwords, card numbers or device login details in this form.
+  </p>
+
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+    <button type="submit" class="btn btn-primary" data-submit>
+      <Icon name="send" />
+      <span data-submit-label>{submitLabel}</span>
+    </button>
+    <slot name="actions" />
+  </div>
+
+  <div data-form-status role="status" aria-live="polite" class="text-sm"></div>
+</form>

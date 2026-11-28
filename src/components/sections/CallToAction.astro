@@ -1,0 +1,35 @@
+---
+import Button from '../ui/Button.astro';
+import { siteConfig } from '../../config/site';
+import { whatsappLink } from '../../utils/whatsapp';
+
+const wa = whatsappLink('general');
+---
+
+<section
+  aria-labelledby="cta-title"
+  class="relative overflow-hidden border-y border-line py-20 sm:py-24"
+  style="background: radial-gradient(60% 120% at 50% 0%, rgb(245 185 66 / .22), transparent 70%), radial-gradient(40% 80% at 0% 100%, rgb(99 102 241 / .22), transparent 70%), #101725;"
+>
+  <div class="container-x text-center">
+    <h2 id="cta-title" class="mx-auto max-w-3xl text-3xl font-extrabold tracking-tight sm:text-5xl">
+      Ready to Explore a World of Entertainment?
+    </h2>
+    <p class="mx-auto mt-5 max-w-2xl text-lg text-muted">
+      Find the entertainment subscription that suits your household. Contact our team to learn more
+      or request a free trial.
+    </p>
+    <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+      {siteConfig.features.freeTrial && (
+        <Button href="#contact" modal="trial" icon="play">
+          Get Free Trial
+        </Button>
+      )}
+      {wa && (
+        <Button href={wa} variant="whatsapp" icon="message-circle" external track="whatsapp_click">
+          Chat on WhatsApp
+        </Button>
+      )}
+    </div>
+  </div>
+</section>

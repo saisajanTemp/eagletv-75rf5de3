@@ -1,0 +1,54 @@
+---
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import HeroVisual from '../ui/HeroVisual.astro';
+import { siteConfig } from '../../config/site';
+
+const points = [
+  ['credit-card', 'Flexible subscription options'],
+  ['languages', 'Multilingual entertainment'],
+  ['wrench', 'Easy setup'],
+  ['headset', 'Friendly customer support'],
+];
+---
+
+<section
+  id="home"
+  class="cinematic-bg relative overflow-hidden pb-16 pt-28 sm:pt-32 lg:pb-24 lg:pt-36"
+>
+  <div class="container-x grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+    <div>
+      <p class="eyebrow mb-4">Entertainment for Australia</p>
+      <h1 class="text-[2.5rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl xl:text-7xl">
+        Your Favourite Entertainment.
+        <span class="text-accent">Closer to Home.</span>
+      </h1>
+      <p class="mt-5 max-w-xl text-lg text-muted sm:text-xl">
+        Discover multilingual entertainment from India and around the world. Enjoy your favourite
+        programmes on compatible devices with flexible subscription options and friendly customer
+        support.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        {siteConfig.features.freeTrial && (
+          <Button href="#contact" modal="trial" icon="play" class="w-full sm:w-auto">
+            Get Free Trial
+          </Button>
+        )}
+        <Button href="#plans" variant="secondary" class="w-full sm:w-auto">
+          Explore Plans
+        </Button>
+      </div>
+      <ul class="mt-8 grid gap-3 text-sm text-muted sm:grid-cols-2">
+        {points.map(([icon, text]) => (
+          <li class="flex items-center gap-2.5">
+            <Icon name={icon} class="!size-5 text-accent" />
+            <span>{text}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="relative mx-auto w-full max-w-xl lg:max-w-none">
+      <HeroVisual class="h-auto w-full drop-shadow-[0_30px_60px_rgb(0_0_0/0.55)]" />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,83 @@
+---
+import FormShell from './FormShell.astro';
+import Field from './Field.astro';
+import Icon from '../ui/Icon.astro';
+import { deviceOptions, languageOptions } from '../../data/formOptions';
+import { siteConfig } from '../../config/site';
+
+const id = 'subscription-form';
+---
+
+<FormShell
+  name="subscription-enquiry"
+  id={id}
+  submitLabel="Send Enquiry"
+  successEvent="subscription_enquiry_success"
+>
+  <input type="hidden" name="plan-id" id={`${id}-plan-id`} />
+  <div class="grid gap-4 sm:grid-cols-3">
+    <Field id={`${id}-plan`} name="selected-plan" label="Selected plan" required readonly />
+    <Field id={`${id}-price`} name="plan-price" label="Subscription price" required readonly />
+    <Field
+      id={`${id}-duration`}
+      name="plan-duration"
+      label="Subscription duration"
+      required
+      readonly
+    />
+  </div>
+  <Field id={`${id}-name`} name="name" label="Full name" required autocomplete="name" />
+  <div class="grid gap-4 sm:grid-cols-2">
+    <Field
+      id={`${id}-email`}
+      name="email"
+      label="Email address"
+      type="email"
+      autocomplete="email"
+      inputmode="email"
+    />
+    <Field
+      id={`${id}-phone`}
+      name="phone"
+      label="Phone or WhatsApp number"
+      type="tel"
+      autocomplete="tel"
+      inputmode="tel"
+    />
+  </div>
+  <p class="-mt-2 text-sm text-muted">Please provide an email address or a phone number.</p>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <Field
+      id={`${id}-device`}
+      name="device"
+      label="Device type"
+      as="select"
+      options={deviceOptions}
+    />
+    <Field
+      id={`${id}-language`}
+      name="language"
+      label="Preferred language"
+      as="select"
+      options={languageOptions}
+    />
+  </div>
+  <p class="rounded-xl border border-line bg-bg-2 p-3 text-sm text-muted">
+    <Icon name="info" class="mr-1 inline !size-4 align-text-bottom" />
+    This is an enquiry only. Sending it does not purchase or activate a subscription. Our team will
+    contact you to confirm compatibility, availability and payment.{' '}
+    {siteConfig.pricing.paymentMethods.join(' and ')} are the accepted payment methods.
+  </p>
+  <a
+    slot="actions"
+    href="#"
+    class="btn btn-whatsapp"
+    data-modal-wa
+    target="_blank"
+    rel="noopener noreferrer"
+    data-track="whatsapp_click"
+    hidden
+  >
+    <Icon name="message-circle" /> Continue on WhatsApp
+  </a>
+</FormShell>
