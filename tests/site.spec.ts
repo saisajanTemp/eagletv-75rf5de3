@@ -31,6 +31,7 @@ test('pricing matches config and avoids false claims', async ({ page }) => {
   await expect(page.locator('article[aria-labelledby="plan-yearly"]')).toContainText(
     'Extended Access',
   );
+  await expect(page.getByText('Works on all devices')).toHaveCount(3);
   await expect(page.locator('article[aria-labelledby="plan-half-yearly"]')).toContainText(
     '≈ A$12.86',
   );

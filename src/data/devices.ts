@@ -1,4 +1,4 @@
-/** Only Android-based devices are listed, matching the existing "Android devices only" restriction. */
+/** Device examples shown on the site. Add more only once the owner supplies them. */
 export interface Device {
   name: string;
   description: string;

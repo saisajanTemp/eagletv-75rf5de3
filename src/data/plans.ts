@@ -57,7 +57,7 @@ export const planInclusions: string[] = [
   'Customer support',
 ];
 
-export const planRestriction = 'Android devices only';
+export const planRestriction = 'Works on all devices';
 
 export const planTerms: string[] = [
   'Prices are in Australian dollars (AUD) and are the full amount payable.',

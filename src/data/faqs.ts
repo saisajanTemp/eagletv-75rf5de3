@@ -11,7 +11,7 @@ const paymentList = siteConfig.pricing.paymentMethods.join(' and ');
 export const faqs: Faq[] = [
   {
     q: 'What is Eagle TV Australia?',
-    a: 'Eagle TV Australia offers entertainment subscriptions that bring multilingual programming to households in Australia, including live TV and on-demand entertainment on compatible Android devices.',
+    a: 'Eagle TV Australia offers entertainment subscriptions that bring multilingual programming to households in Australia, including live TV and on-demand entertainment on compatible devices.',
   },
   {
     q: 'What entertainment options are available?',
@@ -29,7 +29,7 @@ export const faqs: Faq[] = [
   },
   {
     q: 'Which devices are supported?',
-    a: 'Subscriptions are for Android devices: Android TV, Android TV boxes, Android smartphones and tablets, and compatible Android-based smart TVs. Please check with us before subscribing if you are unsure.',
+    a: 'Our subscriptions work on all devices. If you are unsure about yours, contact us before subscribing.',
   },
   {
     q: 'What languages are available?',

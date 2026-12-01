@@ -15,7 +15,7 @@ This is a working document for the business owner. It is not legal advice.
 ## 2. Existing claims that require verification (kept in softened form)
 | Old claim | New site treatment |
 |---|---|
-| "Android devices only" (ambiguous scope) | Stated on every plan card; devices list limited to Android. Confirm applies to all plans. |
+| "Android devices only" (old site) | Replaced on 1 Dec 2026 at the owner's instruction with "Works on all devices" (cards, pricing note, FAQ, Terms). **Owner-asserted, not yet substantiated:** test and confirm support on every device type you claim (iOS, Apple TV, Roku, Fire TV, smart TVs). A false "all devices" claim is a misleading-conduct (ACL) and Google Ads unreliable-claims risk. Device cards still show only the Android-based examples. |
 | Prices A$17 / A$90 (+1 mo) / A$180 (+2 mo) | Kept exactly, driven from `src/data/plans.ts`. Confirm still current. |
 | Inclusions: live channels, movies/TV on demand, 7-day catch-up, Full HD, sports, 24/7 support | Shown as generic bullets **without counts**: live TV channels, movies/series on demand, catch-up on supported programmes, HD where available, customer support. "Sports" hidden (`features.sports=false`). "7 days" and "24/7" dropped. Confirm each. |
 | Bank transfer and PayID only | Kept (`pricing.paymentMethods`). Confirm. |
