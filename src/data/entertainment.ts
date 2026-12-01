@@ -63,7 +63,8 @@ const all: Category[] = [
   {
     id: 'sports',
     title: 'Sports',
-    description: 'Sports coverage where distribution rights are confirmed.',
+    description:
+      'Sports programming for fans in the family. Contact us to confirm what is available.',
     icon: 'trophy',
     hue: 120,
     gated: 'sports',

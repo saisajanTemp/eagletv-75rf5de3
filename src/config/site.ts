@@ -45,7 +45,7 @@ export const siteConfig = {
     freeTrial: true,
     testimonials: false, // keep false until genuine, permitted reviews are supplied
     whatsapp: true,
-    sports: false, // keep false until sports distribution rights are confirmed
+    sports: true, // owner-enabled 1 Dec 2026; sports distribution rights still need written confirmation
   },
 
   trial: {

@@ -6,6 +6,7 @@ Nothing has been deployed. Do not point DNS or deploy to production until every 
 - [ ] Written proof Eagle TV Australia is authorised to distribute all content it sells (see CONTENT-REVIEW.md §1)
 - [ ] `src/config/site.ts` filled: whatsapp, phone, email, supportHours, registeredName, abn (build warning list is empty)
 - [ ] `pricing.gstIncluded` set; prices and promo periods re-confirmed in `src/data/plans.ts`
+- [ ] Sports card: written proof of sports distribution rights (or set `features.sports=false`)
 - [ ] "Works on all devices" claim verified on every device type (or narrow the wording)
 - [ ] Plan inclusions, languages, categories, devices, payment methods confirmed
 - [ ] `trial.terms` filled with real trial terms
