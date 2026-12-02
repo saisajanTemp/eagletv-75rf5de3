@@ -16,25 +16,15 @@ const wa = whatsappLink('trial');
   successEvent="trial_request_success"
 >
   <Field id={`${id}-name`} name="name" label="Full name" required autocomplete="name" />
-  <div class="grid gap-4 sm:grid-cols-2">
-    <Field
-      id={`${id}-email`}
-      name="email"
-      label="Email address"
-      type="email"
-      autocomplete="email"
-      inputmode="email"
-    />
-    <Field
-      id={`${id}-phone`}
-      name="phone"
-      label="Phone or WhatsApp number"
-      type="tel"
-      autocomplete="tel"
-      inputmode="tel"
-    />
-  </div>
-  <p class="-mt-2 text-sm text-muted">Please provide an email address or a phone number.</p>
+  <Field
+    id={`${id}-phone`}
+    name="phone"
+    label="Phone or WhatsApp number"
+    type="tel"
+    autocomplete="tel"
+    inputmode="tel"
+    required
+  />
   <div class="grid gap-4 sm:grid-cols-2">
     <Field
       id={`${id}-language`}
@@ -49,9 +39,10 @@ const wa = whatsappLink('trial');
       label="Device type"
       as="select"
       options={deviceOptions}
+      required
     />
   </div>
-  <Field id={`${id}-message`} name="message" label="Message" as="textarea" />
+  <Field id={`${id}-message`} name="message" label="Message" as="textarea" required />
   <Fragment slot="actions">
     {wa && (
       <a

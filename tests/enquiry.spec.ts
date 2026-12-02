@@ -12,9 +12,7 @@ test.describe('subscription enquiry flow', () => {
 
     await dialog.getByRole('button', { name: 'Send Enquiry' }).click();
     await expect(dialog.getByText('Please enter your full name.')).toBeVisible();
-    await expect(
-      dialog.getByText('Please provide an email address or a phone number.').first(),
-    ).toBeVisible();
+    await expect(dialog.getByText('This field is required.').first()).toBeVisible();
     await expect(dialog.getByText('Please confirm that you agree to continue.')).toBeVisible();
   });
 
@@ -33,6 +31,7 @@ test.describe('subscription enquiry flow', () => {
     const dialog = page.locator('dialog [data-modal-panel]:not([hidden])');
     await dialog.getByLabel('Full name').fill('Test Person');
     await dialog.getByLabel('Phone or WhatsApp number').fill('+61 400 000 000');
+    await dialog.getByLabel('Device type').selectOption({ index: 1 });
     await dialog.getByLabel(/I agree/).check();
     await dialog.getByRole('button', { name: 'Send Enquiry' }).click();
     await expect(dialog.getByRole('status')).toContainText('enquiry only');
@@ -51,19 +50,21 @@ test.describe('subscription enquiry flow', () => {
     await expect(page.getByRole('dialog')).toBeVisible();
     const dialog = page.locator('dialog [data-modal-panel]:not([hidden])');
     await dialog.getByLabel('Full name').fill('Test Person');
-    await dialog.getByLabel('Email address').fill('test@example.com');
+    await dialog.getByLabel('Phone or WhatsApp number').fill('+61 400 000 000');
+    await dialog.getByLabel('Device type').selectOption({ index: 1 });
+    await dialog.getByLabel('Message').fill('Hello');
     await dialog.getByLabel(/I agree/).check();
     await dialog.getByRole('button', { name: 'Request Free Trial' }).click();
     await expect(dialog.getByRole('status')).toContainText('could not send');
   });
 
-  test('contact form blocks invalid email', async ({ page }) => {
+  test('contact form blocks invalid phone number', async ({ page }) => {
     await page.goto('/#contact');
     const form = page.locator('#contact-form');
     await form.getByLabel('Full name').fill('Test Person');
-    await form.getByLabel('Email address').fill('not-an-email');
+    await form.getByLabel('Phone or WhatsApp number').fill('abc');
     await form.getByLabel(/I agree/).check();
     await form.getByRole('button', { name: 'Send Enquiry' }).click();
-    await expect(form.getByText('Please enter a valid email address.')).toBeVisible();
+    await expect(form.getByText('Please enter a valid phone number')).toBeVisible();
   });
 });

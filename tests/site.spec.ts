@@ -74,11 +74,12 @@ for (const width of [320, 375, 430, 768, 1024, 1440]) {
   });
 }
 
-test('empty contact details are not rendered', async ({ page }) => {
+test('no empty or placeholder contact links are rendered', async ({ page }) => {
   await page.goto('/');
-  expect(await page.locator('a[href^="tel:"], a[href^="mailto:"], a[href*="wa.me"]').count()).toBe(
-    0,
+  const bad = page.locator(
+    'a[href="tel:"], a[href="mailto:"], a[href^="https://wa.me/?"], a[href^="https://wa.me//"]',
   );
+  expect(await bad.count()).toBe(0);
 });
 
 test('WhatsApp URLs are encoded and use central pricing', () => {

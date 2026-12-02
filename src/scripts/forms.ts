@@ -14,41 +14,28 @@ function setError(input: HTMLElement, message: string): void {
 
 function validate(form: HTMLFormElement): HTMLElement[] {
   const invalid: HTMLElement[] = [];
-  const name = form.querySelector<HTMLInputElement>('[name="name"]');
-  const email = form.querySelector<HTMLInputElement>('[name="email"]');
-  const phone = form.querySelector<HTMLInputElement>('[name="phone"]');
-  const consent = form.querySelector<HTMLInputElement>('[name="consent"]');
+  const fields = form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
+    'input:not([type=hidden]):not([name=bot-field]), select, textarea',
+  );
 
-  if (name) {
-    const ok = name.value.trim().length >= 2;
-    setError(name, ok ? '' : 'Please enter your full name.');
-    if (!ok) invalid.push(name);
-  }
-
-  const emailVal = email?.value.trim() ?? '';
-  const phoneVal = phone?.value.trim() ?? '';
-  if (email) setError(email, '');
-  if (phone) setError(phone, '');
-  if (email && phone) {
-    if (!emailVal && !phoneVal) {
-      setError(email, 'Please provide an email address or a phone number.');
-      invalid.push(email);
-    } else {
-      if (emailVal && !EMAIL_RE.test(emailVal)) {
-        setError(email, 'Please enter a valid email address.');
-        invalid.push(email);
-      }
-      if (phoneVal && !PHONE_RE.test(phoneVal)) {
-        setError(phone, 'Please enter a valid phone number, e.g. +61 400 000 000.');
-        invalid.push(phone);
-      }
+  fields.forEach((el) => {
+    const value = el.value.trim();
+    let message = '';
+    if (el.type === 'checkbox') {
+      if (el.required && !(el as HTMLInputElement).checked)
+        message = 'Please confirm that you agree to continue.';
+    } else if (el.required && !value) {
+      message = el.name === 'name' ? 'Please enter your full name.' : 'This field is required.';
+    } else if (el.name === 'name' && value.length < 2) {
+      message = 'Please enter your full name.';
+    } else if (el.name === 'email' && value && !EMAIL_RE.test(value)) {
+      message = 'Please enter a valid email address.';
+    } else if (el.name === 'phone' && value && !PHONE_RE.test(value)) {
+      message = 'Please enter a valid phone number, e.g. +61 400 000 000.';
     }
-  }
-
-  if (consent) {
-    setError(consent, consent.checked ? '' : 'Please confirm that you agree to continue.');
-    if (!consent.checked) invalid.push(consent);
-  }
+    setError(el, message);
+    if (message) invalid.push(el);
+  });
   return invalid;
 }
 
