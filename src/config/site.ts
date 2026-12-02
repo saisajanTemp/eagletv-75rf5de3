@@ -12,8 +12,10 @@ export const siteConfig = {
   country: 'Australia',
 
   contact: {
-    phone: '', // e.g. '+61 4XX XXX XXX'
-    whatsapp: '', // digits only with country code, e.g. '614XXXXXXXX'
+    // Set via PUBLIC_CONTACT_PHONE, e.g. '+61 4XX XXX XXX'
+    phone: (import.meta.env?.PUBLIC_CONTACT_PHONE ?? '').trim(),
+    // Set via PUBLIC_WHATSAPP_NUMBER: digits only with country code, e.g. '614XXXXXXXX'
+    whatsapp: (import.meta.env?.PUBLIC_WHATSAPP_NUMBER ?? '').trim(),
     email: '',
     supportHours: '', // e.g. 'Mon–Sun, 9am–9pm AEST'
     serviceLocation: 'Australia',

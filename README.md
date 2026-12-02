@@ -30,7 +30,7 @@ Empty config values are hidden on the site and `npm run build` prints which laun
 ## Deploy (Netlify) – do after approval
 1. Create a GitHub repo and push: `git init && git add . && git commit -m "Initial site" && git branch -M main && git remote add origin <url> && git push -u origin main`.
 2. Netlify > Add new site > Import from Git > select repo, branch `main`. Build `npm run build`, publish `dist` (read from `netlify.toml`).
-3. Environment variables (optional): `PUBLIC_GA_MEASUREMENT_ID`, `PUBLIC_SEARCH_CONSOLE_VERIFICATION`. Never add secrets (all `PUBLIC_` values ship to browsers).
+3. Environment variables: `PUBLIC_CONTACT_PHONE`, `PUBLIC_WHATSAPP_NUMBER`, optional `PUBLIC_GA_MEASUREMENT_ID`, `PUBLIC_SEARCH_CONSOLE_VERIFICATION`. Never add secrets (all `PUBLIC_` values ship to browsers).
 4. Deploy previews are automatic for pull requests. Use one to test all four forms.
 5. Forms: Site configuration > Forms: confirm `customer-enquiry`, `free-trial`, `subscription-enquiry`, `device-compatibility` appear; add email notifications; review spam filtering and plan limits.
 6. Domain: Domain management > add `eagletvaustralia.com`, set it as primary, add `www` as an alias (Netlify redirects to the primary). Before changing nameservers copy all existing MX/SPF/DKIM/DMARC records so business email keeps working. Netlify provisions HTTPS automatically; enable "Force HTTPS".
